@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "description": "WP Rocket configuration for freshly relaunched WordPress sites",
+    "version": "WP Rocket 3.15+",
+    "notes": [
+      "Import via WP Rocket > Tools > Import Settings",
+      "These settings are conservative for launch day — more aggressive caching can be enabled after 48h",
+      "The 'cache_mobile' and 'do_caching_mobile_files' settings create separate cache for mobile",
+      "Cache lifespan is set to 10h on launch day — reduce to 0 (no expiry) once content is stable",
+      "Always purge all cache after DNS cutover and after any content changes"
+    ]
+  },
+  "settings": {
+    "cache": {
+      "cache_enabled": true,
+      "cache_mobile": true,
+      "do_caching_mobile_files": false,
+      "cache_logged_user": false,
+      "cache_ssl": true,
+      "cache_lifespan": 10,
+      "cache_lifespan_unit": "hours",
+      "cache_query_strings": [],
+      "cache_reject_uri": [
+        "/wp-admin/",
+        "/wp-login.php",
+        "/cart/",
+        "/checkout/",
+        "/my-account/",
+        "/thank-you/",
+        "/order-received/",
+        "/contact/",
+        "/.*(feed).*"
+      ],
+      "cache_reject_cookies": [
+        "wordpress_logged_in",
+        "wp-postpass",
+        "woocommerce_cart_hash",
+        "woocommerce_items_in_cart",
+        "wp_woocommerce_session",
+        "comment_author"
+      ],
+      "cache_reject_user_agent": [
+        "bot",
+        "crawl",
+        "spider",
+        "wget",
+        "curl"
+      ],
+      "cache_purge_pages": [
+        "/"
+      ],
+      "cache_headers": []
+    },
+    "file_optimization": {
+      "minify_css": true,
+      "minify_concatenate_css": false,
+      "async_css": false,
+      "defer_all_js": true,
+      "defer_all_js_safe": true,
+      "minify_js": true,
+      "minify_concatenate_js": false,
+      "exclude_js_defer": [
+        "jquery.min.js",
+        "/wp-includes/js/jquery/jquery.js",
+        "wp-emoji-release.min.js"
+      ],
+      "remove_unused_css": false,
+      "remove_comments_css": true,
+      "remove_comments_js": true,
+      "optimize_google_fonts": "inline",
+      "google_fonts_display": "swap",
+      "dequeue_google_fonts": false
+    },
+    "media": {
+      "lazyload": true,
+      "lazyload_threshold": 300,
+      "lazyload_youtube": true,
+      "lazyload_iframes": true,
+      "lazyload_css_bg_img": false,
+      "image_dimensions": true,
+      "webp": false,
+      "exclude_lazyload": [
+        ".hero-video-section img",
+        "img.hero-poster",
+        ".wp-post-image",
+        "#logo img"
+      ]
+    },
+    "preload": {
+      "preload_enabled": true,
+      "preload_links": true,
+      "dns_prefetch": [
+        "//www.google-analytics.com",
+        "//www.googletagmanager.com",
+        "//fonts.gstatic.com",
+        "//cdnjs.cloudflare.com"
+      ],
+      "preload_fonts": [
+        "/wp-content/themes/YOUR-THEME/fonts/your-font-regular.woff2",
+        "/wp-content/themes/YOUR-THEME/fonts/your-font-bold.woff2"
+      ],
+      "preload_links_enable_mobile": false,
+      "preconnect": [
+        "https://www.google-analytics.com",
+        "https://www.googletagmanager.com"
+      ]
+    },
+    "advanced_cache": {
+      "cache_query_string": false,
+      "remove_query_strings_static": true,
+      "serve_stale_cache": false,
+      "critical_css": {
+        "enabled": false,
+        "note": "Enable Critical CSS after initial caching is stable — do NOT enable on launch day"
+      }
+    },
+    "heartbeat": {
+      "control_heartbeat": true,
+      "heartbeat_site_behavior": "reduce",
+      "heartbeat_dashboard_behavior": "reduce",
+      "heartbeat_editor_behavior": "reduce",
+      "heartbeat_site_frequency": 120,
+      "heartbeat_dashboard_frequency": 120,
+      "heartbeat_editor_frequency": 60
+    },
+    "database": {
+      "database_revisions": true,
+      "database_auto_drafts": true,
+      "database_trashed_posts": true,
+      "database_spam_comments": true,
+      "database_trashed_comments": true,
+      "database_all_transients": true,
+      "database_optimize_tables": false,
+      "schedule_automatic_cleanup": true,
+      "automatic_cleanup_frequency": "weekly"
+    },
+    "cdn": {
+      "cdn_enabled": false,
+      "cdn_cnames": [],
+      "cdn_zone": [],
+      "cdn_reject_files": [
+        "/.php$/",
+        "sitemap(-+([a-zA-Z0-9_-]+))?.x(m|s)l(\\.gz)?$"
+      ],
+      "note": "Set cdn_enabled to true and configure cdn_cnames if using non-Cloudflare CDN. Cloudflare proxy handles CDN automatically."
+    },
+    "cloudflare": {
+      "auto_settings": true,
+      "protocol_rewrite": true,
+      "purge_cloudflare_on_cache_flush": true,
+      "note": "Requires WP Rocket Cloudflare add-on + Cloudflare API token configured"
+    },
+    "ecommerce": {
+      "note": "If WooCommerce is active, these pages are automatically excluded from cache",
+      "woocommerce_exclude_pages": [
+        "/cart/",
+        "/checkout/",
+        "/my-account/"
+      ]
+    }
+  },
+  "post_launch_adjustments": {
+    "note": "After 48h with stable content, consider these changes",
+    "cache_lifespan": 0,
+    "cache_lifespan_note": "0 = no automatic expiry. Cache only clears on content save or manual purge.",
+    "minify_concatenate_css": false,
+    "minify_concatenate_js": false,
+    "concatenate_note": "Test concatenation carefully — it often breaks complex themes/page builders",
+    "remove_unused_css": false,
+    "remove_unused_css_note": "Only enable after testing — can break dynamically injected styles"
+  },
+  "known_incompatibilities": [
+    "Elementor + concatenate CSS/JS — disable concatenation if using Elementor",
+    "Divi Builder — disable JS deferral or add divi-specific JS to exclude list",
+    "WooCommerce — cart/checkout/account pages must always be cache-excluded",
+    "ACF (Advanced Custom Fields) — generally compatible, no special config needed",
+    "WPML/Polylang — enable separate cache per language in advanced settings"
+  ]
+}
